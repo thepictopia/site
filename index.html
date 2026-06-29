@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>PICTOPIA | The Visibility Mentor | Creative Development & Media Partner</title>
+<meta name="description" content="PICTOPIA helps creators, artists, entrepreneurs, and organizations go from overlooked to unforgettable. Book a Visibility Strategy Session with Shaun P! The Visibility Mentor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bk:#080808;--y:#FFD600;--y2:#E6BE00;
+  --w:#fff;--off:#F5F4F0;
+  --g1:#141414;--g2:#1e1e1e;--g3:#2a2a2a;
+  --red:#C62828;--green:#1B5E20;
+  --D:'Bebas Neue',sans-serif;
+  --S:'DM Serif Display',serif;
+  --B:'Inter',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--B);background:var(--bk);color:var(--w);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:999;
+  height:68px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 56px;
+  background:rgba(8,8,8,.97);
+  border-bottom:2px solid var(--y);
+  backdrop-filter:blur(12px);
+}
+.nav-logo{font-family:var(--D);font-size:28px;letter-spacing:4px;color:var(--y);text-decoration:none}
+.nav-links{display:flex;align-items:center;gap:32px;list-style:none}
+.nav-links a{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.7);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--y)}
+.nav-book{
+  background:var(--y);color:#000;
+  font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;
+  padding:11px 24px;border-radius:2px;text-decoration:none;
+  transition:background .2s,transform .15s;
+}
+.nav-book:hover{background:var(--y2);transform:translateY(-1px)}
+
+/* ── BUTTONS ── */
+.btn{
+  display:inline-block;text-decoration:none;text-align:center;
+  font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;
+  padding:17px 36px;border-radius:2px;transition:all .2s;white-space:nowrap;
+}
+.btn-primary{background:var(--y);color:#000}
+.btn-primary:hover{background:var(--y2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,214,0,.3)}
+.btn-secondary{background:transparent;color:var(--w);border:1.5px solid rgba(255,255,255,.35)}
+.btn-secondary:hover{border-color:var(--y);color:var(--y);transform:translateY(-2px)}
+.btn-dark{background:#000;color:var(--y);border:none}
+.btn-dark:hover{background:#111;transform:translateY(-2px)}
+.btn-outline-dark{background:transparent;color:#000;border:1.5px solid rgba(0,0,0,.3)}
+.btn-outline-dark:hover{border-color:#000;background:#000;color:var(--y)}
+
+/* ── HERO ── */
+.hero{
+  position:relative;min-height:100vh;
+  display:flex;align-items:center;
+  padding-top:68px;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:url('boss.jpg') center 15% / cover no-repeat;
+  z-index:0;
+}
+.hero-bg::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(105deg,
+    rgba(8,8,8,.98) 0%,
+    rgba(8,8,8,.92) 38%,
+    rgba(8,8,8,.55) 62%,
+    rgba(8,8,8,.2) 100%);
+}
+.hero-inner{
+  position:relative;z-index:2;
+  padding:72px 56px 120px;
+  max-width:680px;
+}
+.hero-pretag{
+  display:inline-flex;align-items:center;gap:10px;
+  border:1px solid rgba(255,214,0,.35);background:rgba(255,214,0,.08);
+  padding:8px 16px;border-radius:2px;margin-bottom:24px;
+}
+.hero-pretag-dot{width:7px;height:7px;background:var(--y);border-radius:50%;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.7)}}
+.hero-pretag-text{font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--y)}
+.hero-h1{
+  font-family:var(--D);
+  font-size:clamp(58px,6.2vw,98px);
+  line-height:.92;letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:20px;
+}
+.hero-h1 .hl{
+  background:var(--y);color:#000;
+  display:inline-block;padding:3px 14px;margin-top:8px;
+}
+.hero-sub{
+  font-family:var(--S);font-style:italic;
+  font-size:clamp(17px,1.8vw,21px);
+  color:rgba(255,255,255,.72);line-height:1.6;
+  max-width:480px;margin-bottom:32px;
+}
+/* Urgency nudge */
+.hero-nudge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,214,0,.1);border:1px solid rgba(255,214,0,.25);
+  padding:7px 14px;border-radius:2px;margin-bottom:24px;
+}
+.hero-nudge-text{font-size:11px;font-weight:700;color:var(--y);letter-spacing:1px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:36px}
+.hero-social-proof{
+  display:flex;align-items:center;gap:20px;
+  padding-top:24px;border-top:1px solid rgba(255,255,255,.1);
+}
+.hsp-item{text-align:center}
+.hsp-n{font-family:var(--D);font-size:26px;color:var(--y);letter-spacing:2px;line-height:1}
+.hsp-l{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.45);margin-top:3px}
+.hsp-div{width:1px;height:32px;background:rgba(255,255,255,.12)}
+/* Name tag — bottom right, clear of content */
+.hero-name-tag{
+  position:absolute;bottom:28px;right:44px;z-index:3;
+  background:var(--y);padding:13px 18px;border-radius:2px;
+}
+.hnt-name{font-family:var(--D);font-size:18px;letter-spacing:2px;color:#000;line-height:1}
+.hnt-sub{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(0,0,0,.55);margin-top:3px;line-height:1.4}
+
+/* ── TICKER ── */
+.ticker{background:var(--y);padding:13px 0;overflow:hidden;white-space:nowrap}
+.ticker-track{display:inline-flex;animation:scroll 28s linear infinite}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ti{font-family:var(--D);font-size:17px;letter-spacing:3px;color:#000;padding:0 28px;display:flex;align-items:center;gap:14px}
+.td{width:5px;height:5px;background:rgba(0,0,0,.25);border-radius:50%;flex-shrink:0}
+
+/* ── CONVERSION STRIP ── */
+.conv-strip{
+  background:var(--g1);
+  border-bottom:3px solid var(--y);
+  padding:36px 56px;
+  display:flex;align-items:center;justify-content:space-between;gap:32px;
+  flex-wrap:wrap;
+}
+.conv-strip-text{}
+.conv-strip-h{font-family:var(--D);font-size:clamp(22px,2.5vw,34px);letter-spacing:2px;text-transform:uppercase;color:var(--w);line-height:1;margin-bottom:6px}
+.conv-strip-h .y{color:var(--y)}
+.conv-strip-sub{font-size:15px;color:rgba(255,255,255,.55)}
+.conv-strip-btns{display:flex;gap:12px;flex-shrink:0}
+
+/* ── SHEEN BANNER ── */
+.sheen-banner{
+  background:linear-gradient(135deg,#0c0c0c 0%,#111 100%);
+  border-bottom:3px solid var(--y);
+  padding:64px 56px;position:relative;overflow:hidden;
+}
+.sheen-banner::after{
+  content:'SHEEN';position:absolute;right:-20px;top:50%;transform:translateY(-50%);
+  font-family:var(--D);font-size:220px;letter-spacing:24px;
+  color:rgba(255,214,0,.03);pointer-events:none;line-height:1;
+}
+.sb-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center}
+.sb-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(255,214,0,.1);border:1px solid rgba(255,214,0,.3);padding:7px 16px;border-radius:2px;margin-bottom:18px}
+.sb-badge-dot{width:7px;height:7px;background:var(--y);border-radius:50%;animation:blink 2s infinite}
+.sb-badge-text{font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--y)}
+.sb-h{font-family:var(--D);font-size:clamp(26px,3vw,46px);letter-spacing:2px;text-transform:uppercase;line-height:1;margin-bottom:14px}
+.sb-h .y{color:var(--y)}
+.sb-body{font-size:16px;line-height:1.75;color:rgba(255,255,255,.62);max-width:560px}
+.sb-tiers{display:flex;flex-direction:column;gap:10px;min-width:200px}
+.sbt{background:var(--g2);border:1px solid rgba(255,214,0,.15);border-radius:3px;padding:18px 20px;transition:border-color .2s,transform .2s}
+.sbt:hover{border-color:var(--y);transform:translateX(-4px)}
+.sbt-name{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--y);margin-bottom:4px}
+.sbt-price{font-family:var(--D);font-size:28px;color:var(--w);line-height:1;letter-spacing:1px}
+
+/* ── SECTION HELPERS ── */
+.wrap{max-width:1200px;margin:0 auto}
+.ey{font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--y);margin-bottom:16px;display:flex;align-items:center;gap:12px}
+.ey::before{content:'';width:26px;height:2px;background:var(--y)}
+.ey-dk{font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:rgba(0,0,0,.4);margin-bottom:16px;display:flex;align-items:center;gap:12px}
+.ey-dk::before{content:'';width:26px;height:2px;background:rgba(0,0,0,.3)}
+.sh{font-family:var(--D);font-size:clamp(38px,4.5vw,64px);letter-spacing:2px;text-transform:uppercase;line-height:1}
+.sh .y{color:var(--y)}
+.sh .r{color:var(--red)}
+.sh-dk{font-family:var(--D);font-size:clamp(38px,4.5vw,64px);letter-spacing:2px;text-transform:uppercase;line-height:1;color:#000}
+.sh-dk .y{color:var(--y)}
+
+/* ── MENTOR ── */
+.mentor-section{background:var(--off);padding:0}
+.mentor-grid{display:grid;grid-template-columns:1fr 1.35fr;min-height:680px}
+.mentor-photo{position:relative;overflow:hidden}
+.mentor-photo img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
+.mentor-photo-fade{position:absolute;inset:0;background:linear-gradient(to right,transparent 55%,var(--off) 100%);pointer-events:none}
+.mentor-text{padding:72px 56px 72px 44px;display:flex;flex-direction:column;justify-content:center;background:var(--off)}
+.mentor-h{font-family:var(--D);font-size:clamp(34px,3.8vw,54px);letter-spacing:2px;text-transform:uppercase;color:#080808;line-height:1;margin-bottom:18px}
+.mentor-h .r{color:var(--red)}
+.mbody{font-size:16px;line-height:1.85;color:rgba(0,0,0,.65);margin-bottom:12px}
+.mscripture{font-family:var(--S);font-style:italic;font-size:18px;color:#080808;border-left:3px solid var(--y);padding-left:18px;margin:22px 0;line-height:1.6}
+.why-box{background:#000;border-radius:4px;padding:28px;border-left:4px solid var(--y);margin:22px 0}
+.why-h{font-family:var(--D);font-size:19px;letter-spacing:2px;text-transform:uppercase;color:var(--y);margin-bottom:10px}
+.why-body{font-size:15px;line-height:1.8;color:rgba(255,255,255,.7)}
+
+/* ── SHAUNNANA ── */
+.snn{background:#000;border-top:3px solid var(--y);border-bottom:3px solid var(--y);padding:44px 56px;text-align:center}
+.snn-q{font-family:var(--D);font-size:clamp(30px,4.2vw,58px);letter-spacing:3px;text-transform:uppercase;line-height:1.05}
+.snn-q .y{color:var(--y)}
+.snn-s{font-family:var(--S);font-style:italic;font-size:clamp(15px,1.6vw,18px);color:rgba(255,255,255,.5);margin-top:8px}
+
+/* ── SOCIAL PROOF ── */
+.proof{background:#000;padding:96px 56px}
+.proof-intro{max-width:1200px;margin:0 auto 36px}
+.proof-photo-wrap{max-width:1200px;margin:0 auto;position:relative;border-radius:6px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.proof-photo-wrap img{width:100%;display:block}
+.proof-gradient{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,.88) 0%,transparent 45%);display:flex;align-items:flex-end;padding:36px 40px}
+.proof-caption-h{font-family:var(--D);font-size:clamp(22px,3vw,40px);letter-spacing:2px;text-transform:uppercase;color:var(--w);line-height:1;margin-bottom:6px}
+.proof-caption-s{font-family:var(--S);font-style:italic;font-size:15px;color:rgba(255,255,255,.65)}
+.proof-stats{max-width:1200px;margin:3px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+.ps{background:var(--g1);padding:28px 24px;text-align:center}
+.ps-n{font-family:var(--D);font-size:48px;color:var(--y);line-height:1;letter-spacing:2px}
+.ps-l{font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.45);margin-top:5px}
+
+/* ── PROBLEM ── */
+.problem{background:#000;padding:96px 56px;border-top:1px solid rgba(255,255,255,.05)}
+.prob-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:48px}
+.prob-card{background:var(--g1);padding:44px 32px;position:relative;overflow:hidden;transition:background .25s}
+.prob-card:hover{background:#1c1c1c}
+.prob-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--y);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.prob-card:hover::after{transform:scaleX(1)}
+.prob-stick{width:58px;margin-bottom:18px;opacity:.7}
+.prob-h{font-family:var(--D);font-size:22px;letter-spacing:1px;text-transform:uppercase;color:var(--y);margin-bottom:12px;line-height:1.1}
+.prob-body{font-size:15px;line-height:1.8;color:rgba(255,255,255,.56)}
+
+/* ── CHECKLIST ── */
+.checklist{background:var(--y);display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.cl-left{padding:72px 56px;display:flex;flex-direction:column;justify-content:center}
+.cl-left h2{font-family:var(--D);font-size:clamp(28px,3.5vw,50px);letter-spacing:2px;text-transform:uppercase;color:#000;line-height:1;margin-bottom:14px}
+.cl-left p{font-size:16px;color:rgba(0,0,0,.6);line-height:1.7;max-width:380px;margin-bottom:28px}
+.cl-qr-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.cl-qr{background:#fff;padding:8px;border-radius:3px}
+.cl-qr img{width:76px;height:76px;display:block;border-radius:2px}
+.cl-right{background:#000;display:flex;align-items:center;justify-content:center;padding:36px}
+.cl-right img{max-width:100%;max-height:480px;object-fit:contain;border-radius:4px;box-shadow:0 16px 48px rgba(0,0,0,.7)}
+
+/* ── PHILOSOPHY ── */
+.philosophy{background:var(--g1);padding:96px 56px}
+.phil-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.phil-photo{border-radius:4px;overflow:hidden;box-shadow:0 20px 56px rgba(0,0,0,.5)}
+.phil-photo img{width:100%;display:block}
+.phil-h{font-family:var(--D);font-size:clamp(32px,3.5vw,52px);letter-spacing:2px;text-transform:uppercase;line-height:1;margin-bottom:20px}
+.phil-h .y{color:var(--y)}
+.phil-body{font-size:16px;line-height:1.85;color:rgba(255,255,255,.62);margin-bottom:12px}
+.phil-scripture{font-family:var(--S);font-style:italic;font-size:17px;color:var(--y);border-left:3px solid var(--y);padding-left:18px;margin:22px 0;line-height:1.6}
+.phil-list{list-style:none;margin:18px 0 28px}
+.phil-list li{font-size:15px;color:rgba(255,255,255,.68);padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:12px}
+.phil-list li::before{content:'';width:6px;height:6px;background:var(--y);border-radius:50%;flex-shrink:0}
+
+/* ── BEFORE AFTER ── */
+.ba{background:#000;padding:96px 56px}
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px}
+.ba-card{border-radius:4px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.5);transition:transform .3s}
+.ba-card:hover{transform:translateY(-4px)}
+.ba-card img{width:100%;display:block}
+.ba-label{background:var(--y);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ba-label-n{font-family:var(--D);font-size:17px;letter-spacing:2px;text-transform:uppercase;color:#000}
+.ba-label-s{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(0,0,0,.5)}
+.ba-quote{background:var(--g1);border-radius:4px;padding:36px;margin-top:40px;display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.ba-stick{width:96px;flex-shrink:0;filter:drop-shadow(0 4px 12px rgba(255,214,0,.2))}
+.ba-qt{font-family:var(--S);font-style:italic;font-size:clamp(19px,2vw,25px);color:var(--w);line-height:1.5;flex:1}
+.ba-attr{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.32);display:block;margin-top:10px}
+
+/* ── SERVICES ── */
+.services{background:var(--off);padding:96px 56px}
+.svc-header{max-width:1200px;margin:0 auto 44px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.svc-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.svc-card{
+  position:relative;border-radius:6px;overflow:hidden;
+  box-shadow:0 8px 28px rgba(0,0,0,.15);
+  text-decoration:none;display:block;
+  transition:transform .3s,box-shadow .3s;
+  background:#fff;
+}
+.svc-card:hover{transform:translateY(-6px);box-shadow:0 24px 56px rgba(0,0,0,.22)}
+.svc-card img{width:100%;display:block}
+.svc-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.75) 0%,transparent 50%);
+  display:flex;align-items:flex-end;padding:20px 24px;
+  opacity:0;transition:opacity .3s;
+}
+.svc-card:hover .svc-overlay{opacity:1}
+.svc-overlay-btn{
+  background:var(--y);color:#000;
+  font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;
+  padding:10px 22px;border-radius:2px;
+}
+.svc-cta{max-width:1200px;margin:32px auto 0;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* ── BLOG ── */
+.blog{background:#000;padding:96px 56px}
+.blog-header{max-width:1200px;margin:0 auto 48px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.blog-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:40px}
+.blog-card{background:var(--g1);border-radius:5px;overflow:hidden;text-decoration:none;display:block;transition:transform .3s,box-shadow .3s}
+.blog-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.bc-top{background:var(--g2);padding:22px 22px 16px;display:flex;align-items:center;gap:12px}
+.bc-icon{width:44px;height:44px;border-radius:50%;background:rgba(255,214,0,.1);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.bc-tag{font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--y)}
+.bc-body{padding:20px 22px 24px}
+.bc-title{font-family:var(--D);font-size:19px;letter-spacing:1px;text-transform:uppercase;color:var(--w);line-height:1.15;margin-bottom:8px}
+.bc-excerpt{font-size:13px;line-height:1.65;color:rgba(255,255,255,.48);margin-bottom:14px}
+.bc-link{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--y);display:flex;align-items:center;gap:6px;transition:gap .2s}
+.blog-card:hover .bc-link{gap:12px}
+.snn-blog{max-width:1200px;margin:0 auto;background:var(--g1);border-radius:5px;padding:40px;display:flex;align-items:center;gap:28px;flex-wrap:wrap;border:2px solid rgba(255,214,0,.18)}
+.snn-blog-icon{font-size:52px;flex-shrink:0}
+.snn-blog-text .label{font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--y);margin-bottom:8px}
+.snn-blog-text .title{font-family:var(--D);font-size:clamp(22px,2.8vw,36px);letter-spacing:2px;text-transform:uppercase;color:var(--w);line-height:1.05;margin-bottom:8px}
+.snn-blog-text .title .y{color:var(--y)}
+.snn-blog-text .sub{font-size:15px;color:rgba(255,255,255,.52);line-height:1.65;margin-bottom:18px}
+
+/* ── SHEEN FULL ── */
+.sheen-full{background:var(--g1);padding:96px 56px;border-top:3px solid var(--y)}
+.sheen-full-grid{display:grid;grid-template-columns:1fr 1fr;gap:68px;align-items:start}
+.sheen-card{background:#000;border-radius:4px;padding:44px 36px;position:relative;overflow:hidden}
+.sheen-card::before{content:'SHEEN';position:absolute;bottom:-12px;right:-8px;font-family:var(--D);font-size:96px;letter-spacing:10px;color:rgba(255,214,0,.04);pointer-events:none}
+.sc-title{font-family:var(--D);font-size:26px;letter-spacing:2px;text-transform:uppercase;color:var(--y);margin-bottom:14px}
+.sc-body{font-size:15px;line-height:1.85;color:rgba(255,255,255,.6);margin-bottom:24px}
+.sc-list{list-style:none;margin-bottom:28px}
+.sc-list li{font-size:14px;font-weight:600;color:var(--w);padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:center;gap:12px}
+.sc-list li::before{content:'';width:6px;height:6px;background:var(--y);border-radius:50%;flex-shrink:0}
+.sheen-stick-row{display:flex;align-items:center;gap:16px;margin-top:24px;padding:18px;background:rgba(255,214,0,.05);border:1px solid rgba(255,214,0,.12);border-radius:4px}
+.sheen-stick-img{width:60px;flex-shrink:0}
+.sheen-stick-q{font-size:14px;font-style:italic;font-family:var(--S);color:rgba(255,255,255,.62);line-height:1.55}
+
+/* ── TESTIMONIAL ── */
+.testi{background:var(--y);padding:96px 56px}
+.testi-inner{max-width:920px;margin:0 auto;text-align:center}
+.testi-ey{font-size:10px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:rgba(0,0,0,.38);margin-bottom:14px}
+.testi-h{font-family:var(--D);font-size:clamp(28px,3.8vw,50px);letter-spacing:2px;text-transform:uppercase;color:#000;margin-bottom:40px;line-height:1}
+.testi-card{background:#000;border-radius:4px;padding:48px 44px;text-align:left}
+.testi-stars{color:var(--y);font-size:18px;letter-spacing:3px;margin-bottom:18px}
+.testi-q{font-family:var(--S);font-style:italic;font-size:clamp(18px,2vw,23px);color:var(--w);line-height:1.65;margin-bottom:28px}
+.testi-author{display:flex;align-items:center;gap:14px}
+.testi-av{width:44px;height:44px;border-radius:50%;background:var(--y);display:flex;align-items:center;justify-content:center;font-family:var(--D);font-size:15px;color:#000;flex-shrink:0}
+.testi-name{font-weight:700;font-size:14px;color:var(--w)}
+.testi-role{font-size:11px;color:rgba(255,255,255,.38);margin-top:2px;letter-spacing:1px}
+
+/* ── COACHING / BOOKING ── */
+.booking{background:var(--g2);padding:96px 56px;position:relative;overflow:hidden}
+.booking::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,transparent,var(--y),transparent)}
+.booking-grid{display:grid;grid-template-columns:1fr 1fr;gap:68px;align-items:start}
+.booking-h{font-family:var(--D);font-size:clamp(38px,5vw,70px);letter-spacing:2px;text-transform:uppercase;line-height:1;margin-bottom:16px}
+.booking-h .y{color:var(--y)}
+.booking-body{font-size:16px;line-height:1.85;color:rgba(255,255,255,.62);margin-bottom:28px}
+.offers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.offer{background:#000;border-radius:4px;padding:22px;border-left:3px solid var(--y);transition:background .2s,transform .2s}
+.offer:hover{background:#0a0a0a;transform:translateX(4px)}
+.offer-name{font-family:var(--D);font-size:19px;letter-spacing:1px;text-transform:uppercase;color:var(--w);margin-bottom:4px}
+.offer-desc{font-size:12px;color:rgba(255,255,255,.38);margin-bottom:10px}
+.offer-price{font-family:var(--D);font-size:28px;color:var(--y);letter-spacing:1px}
+.booking-right{background:#000;border-radius:6px;padding:48px 40px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px;border:1px solid rgba(255,214,0,.15)}
+.booking-stick{width:160px;filter:drop-shadow(0 6px 20px rgba(255,214,0,.12))}
+.booking-q{font-family:var(--S);font-style:italic;font-size:18px;color:rgba(255,255,255,.8);line-height:1.6}
+.booking-attr{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.28)}
+.booking-cta-stack{display:flex;flex-direction:column;gap:10px;width:100%}
+
+/* ── PHILOSOPHY BAR ── */
+.phil-bar{background:var(--y);padding:68px 56px;text-align:center}
+.phil-words{display:flex;justify-content:center;align-items:center;gap:24px;flex-wrap:wrap;margin-bottom:14px}
+.pw{font-family:var(--D);font-size:clamp(44px,7vw,86px);letter-spacing:4px;text-transform:uppercase;color:#000}
+.pdot{width:8px;height:8px;background:rgba(0,0,0,.2);border-radius:50%}
+.phil-tag{font-family:var(--S);font-style:italic;font-size:clamp(16px,1.8vw,20px);color:rgba(0,0,0,.52);line-height:1.6}
+
+/* ── FOOTER ── */
+footer{background:#030303;border-top:1px solid rgba(255,214,0,.1);padding:60px 56px 36px}
+.footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:52px;margin-bottom:48px}
+.footer-logo{font-family:var(--D);font-size:30px;letter-spacing:4px;color:var(--y);margin-bottom:8px}
+.footer-tag{font-family:var(--S);font-style:italic;font-size:13px;color:rgba(255,255,255,.3);margin-bottom:12px;line-height:1.5}
+.footer-ids{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,214,0,.45);line-height:1.8}
+.fc-title{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--y);margin-bottom:14px}
+.footer-links{list-style:none}
+.footer-links li{margin-bottom:10px}
+.footer-links a{font-size:13px;color:rgba(255,255,255,.38);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--y)}
+.fcon{font-size:13px;color:rgba(255,255,255,.38);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.fcon em{color:var(--y);font-style:normal;font-size:12px}
+.footer-bottom{max-width:1200px;margin:0 auto;border-top:1px solid rgba(255,255,255,.05);padding-top:22px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.fcopy{font-size:11px;color:rgba(255,255,255,.2)}
+.fcopy strong{color:rgba(255,214,0,.45)}
+.fsocial{display:flex;gap:18px}
+.fsocial a{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.28);text-decoration:none;transition:color .2s}
+.fsocial a:hover{color:var(--y)}
+
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.rv.on{opacity:1;transform:translateY(0)}
+.rv-l{opacity:0;transform:translateX(-20px);transition:opacity .6s ease,transform .6s ease}
+.rv-l.on{opacity:1;transform:translateX(0)}
+.rv-r{opacity:0;transform:translateX(20px);transition:opacity .6s ease,transform .6s ease}
+.rv-r.on{opacity:1;transform:translateX(0)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  nav{padding:0 24px}
+  .nav-links{display:none}
+  .hero-inner{padding:60px 24px 100px}
+  .hero-name-tag{right:20px;bottom:20px}
+  .conv-strip{padding:28px 24px}
+  .sheen-banner{padding:48px 24px}
+  .sb-inner{grid-template-columns:1fr}
+  .mentor-grid{grid-template-columns:1fr}
+  .mentor-photo{height:70vw}
+  .mentor-photo-fade{background:linear-gradient(to bottom,transparent 55%,var(--off) 100%)}
+  .mentor-text{padding:48px 24px}
+  .proof{padding:72px 24px}
+  .proof-stats{grid-template-columns:1fr 1fr}
+  .problem{padding:72px 24px}
+  .prob-grid{grid-template-columns:1fr}
+  .checklist{grid-template-columns:1fr}
+  .philosophy{padding:72px 24px}
+  .phil-grid{grid-template-columns:1fr;gap:44px}
+  .ba{padding:72px 24px}
+  .ba-grid{grid-template-columns:1fr}
+  .services{padding:72px 24px}
+  .svc-grid{grid-template-columns:1fr}
+  .svc-header{flex-direction:column;align-items:flex-start}
+  .blog{padding:72px 24px}
+  .blog-grid{grid-template-columns:1fr}
+  .blog-header{flex-direction:column;align-items:flex-start}
+  .sheen-full{padding:72px 24px}
+  .sheen-full-grid{grid-template-columns:1fr}
+  .testi{padding:72px 24px}
+  .booking{padding:72px 24px}
+  .booking-grid{grid-template-columns:1fr}
+  .offers{grid-template-columns:1fr}
+  .phil-bar{padding:56px 24px}
+  footer{padding:48px 24px 32px}
+  .footer-grid{grid-template-columns:1fr;gap:32px;margin-bottom:32px}
+}
+@media(prefers-reduced-motion:reduce){
+  .rv,.rv-l,.rv-r{opacity:1;transform:none;transition:none}
+  .ticker-track{animation:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">PICTOPIA</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#sheen">Sheen</a></li>
+    <li><a href="#booking">Work With Me</a></li>
+    <li><a href="https://www.thepictopia.com/pictopia-visibility-checklist">Free Checklist</a></li>
+  </ul>
+  <a href="https://www.thepictopia.com/soundstage-apply" class="nav-book">Book Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-pretag"><div class="hero-pretag-dot"></div><span class="hero-pretag-text">The Visibility Mentor</span></div>
+    <h1 class="hero-h1">You Are Not<br>Invisible.<br>You Are Just Not<br><span class="hl">Presented Yet.</span></h1>
+    <p class="hero-sub">PICTOPIA helps creators, artists, entrepreneurs, churches, and organizations go from overlooked to unforgettable.</p>
+    <div class="hero-nudge">
+      <span style="font-size:14px">🎯</span>
+      <span class="hero-nudge-text">Visibility Strategy Sessions Now Open &mdash; Limited Spots</span>
+    </div>
+    <div class="hero-btns">
+      <a href="https://www.thepictopia.com/soundstage-apply" class="btn btn-primary">Book a Strategy Session</a>
+      <a href="https://www.thepictopia.com/pictopia-visibility-checklist" class="btn btn-secondary">Get the Free Checklist</a>
+    </div>
+    <div class="hero-social-proof">
+      <div class="hsp-item"><div class="hsp-n">4x</div><div class="hsp-l">Designer of the Year</div></div>
+      <div class="hsp-div"></div>
+      <div class="hsp-item"><div class="hsp-n">375+</div><div class="hsp-l">Clients Served</div></div>
+      <div class="hsp-div"></div>
+      <div class="hsp-item"><div class="hsp-n">10+</div><div class="hsp-l">Years Creative Dev</div></div>
+      <div class="hsp-div"></div>
+      <div class="hsp-item"><div class="hsp-n">SE</div><div class="hsp-l">Southeast Reach</div></div>
+    </div>
+  </div>
+  <div class="hero-name-tag">
+    <div class="hnt-name">Shaun P!</div>
+    <div class="hnt-sub">The Visibility Mentor<br>Founder, PICTOPIA &bull; DJ Handz On</div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span class="ti">The Visibility Mentor<div class="td"></div></span>
+    <span class="ti">Seen Different<div class="td"></div></span>
+    <span class="ti">Presented Professionally<div class="td"></div></span>
+    <span class="ti">Creative Development &amp; Media Partner<div class="td"></div></span>
+    <span class="ti">Sheen Media Group<div class="td"></div></span>
+    <span class="ti">Help. Inspire. Impact.<div class="td"></div></span>
+    <span class="ti">I Felt That In My ShaunNaNa!<div class="td"></div></span>
+    <span class="ti">The Visibility Mentor<div class="td"></div></span>
+    <span class="ti">Seen Different<div class="td"></div></span>
+    <span class="ti">Presented Professionally<div class="td"></div></span>
+    <span class="ti">Creative Development &amp; Media Partner<div class="td"></div></span>
+    <span class="ti">Sheen Media Group<div class="td"></div></span>
+    <span class="ti">Help. Inspire. Impact.<div class="td"></div></span>
+    <span class="ti">I Felt That In My ShaunNaNa!<div class="td"></div></span>
+  </div>
+</div>
+
+<!-- CONVERSION STRIP — high-visibility booking CTA immediately after hero -->
+<div class="conv-strip rv">
+  <div class="conv-strip-text">
+    <div class="conv-strip-h">Ready To Go From <span class="y">Overlooked</span> To Unforgettable?</div>
+    <div class="conv-strip-sub">Start with a free 10-question Visibility Checklist or book directly.</div>
+  </div>
+  <div class="conv-strip-btns">
+    <a href="https://www.thepictopia.com/soundstage-apply" class="btn btn-primary">Book a Session &rarr;</a>
+    <a href="https://www.thepictopia.com/pictopia-visibility-checklist" class="btn btn-secondary">Free Checklist</a>
+  </div>
+</div>
+
+<!-- SHEEN BANNER -->
+<div class="sheen-banner">
+  <div class="sb-inner">
+    <div>
+      <div class="sb-badge rv"><div class="sb-badge-dot"></div><span class="sb-badge-text">Official Creative Development &amp; Media Partner</span></div>
+      <h2 class="sb-h rv">PICTOPIA Is The Official <span class="y">Creative Development &amp; Media Partner</span> For Sheen Media Group.</h2>
+      <p class="sb-body rv">We identify, prepare, develop, and connect qualified artists, entrepreneurs, creators, churches, authors, and businesses with real opportunities throughout the Sheen ecosystem &mdash; Sheen Magazine, Sheen Soundstage, and Brainstorm Studios.</p>
+      <a href="https://www.thepictopia.com/soundstage-apply" class="btn btn-primary rv" style="margin-top:24px;display:inline-block">Apply for Sheen Soundstage &rarr;</a>
+    </div>
+    <div class="sb-tiers rv-r">
+      <div class="sbt"><div class="sbt-name">Foundation Tier</div><div class="sbt-price">$500</div></div>
+      <div class="sbt"><div class="sbt-name">Visibility Tier</div><div class="sbt-price">$750</div></div>
+      <div class="sbt"><div class="sbt-name">Signature Tier</div><div class="sbt-price">$1,000</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MENTOR INTRO -->
+<section class="mentor-section" id="about">
+  <div class="mentor-grid">
+    <div class="mentor-photo rv-l">
+      <img src="sunset.jpg" alt="Shaun P! The Visibility Mentor">
+      <div class="mentor-photo-fade"></div>
+    </div>
+    <div class="mentor-text">
+      <div class="ey-dk rv">Meet The Visibility Mentor</div>
+      <h2 class="mentor-h rv">I Used To Be The Best Kept Secret In The Room.<br>Not <span class="r">Anymore.</span></h2>
+      <p class="mbody rv">I am Shaun P!, Founder and Creative Director of PICTOPIA and a four-time Upstate Graphic Designer of the Year. I am also DJ Handz On. But more than any title, I am someone who knows exactly what it feels like to be talented, hardworking, and still invisible.</p>
+      <div class="mscripture rv">"Arise, shine, for your light has come." Isaiah 60:1 was not written for you to keep your light in a drawer.</div>
+      <div class="why-box rv">
+        <div class="why-h">Why I Became The Visibility Mentor</div>
+        <div class="why-body">I watched gifted people shrink themselves. Artists with world-class talent presenting themselves like afterthoughts. Entrepreneurs building incredible things in complete silence. The gap was never talent. It was always presentation. So I stopped just helping people look good and started helping people get seen.</div>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:4px">
+        <a href="https://www.thepictopia.com/about-1" class="btn btn-primary rv">Read My Full Story</a>
+        <a href="https://www.thepictopia.com/soundstage-apply" class="btn btn-outline-dark rv">Book a Session</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHAUNNANA -->
+<div class="snn rv">
+  <div class="snn-q">&#8220;I Felt That In My <span class="y">ShaunNaNa!</span>&#8221;</div>
+  <div class="snn-s">You know the feeling. That is what we create here every single day.</div>
+</div>
+
+<!-- SOCIAL PROOF -->
+<section class="proof">
+  <div class="proof-intro rv">
+    <div class="ey">Real People. Real Transformations.</div>
+    <h2 class="sh" style="margin-bottom:14px">These Are The <span class="y">Faces Behind</span> The Mission.</h2>
+    <p style="font-size:16px;line-height:1.8;color:rgba(255,255,255,.62);max-width:640px">Entrepreneurs. Artists. Speakers. Families. Every single one walked through the door and walked out looking like the brand they always knew they could become.</p>
+  </div>
+  <div class="proof-photo-wrap rv">
+    <img src="headshots.jpg" alt="PICTOPIA Client Transformations">
+    <div class="proof-gradient">
+      <div>
+        <div class="proof-caption-h">Seen Different. Presented Professionally.</div>
+        <div class="proof-caption-s">Every person above is proof that the right presentation changes everything.</div>
+      </div>
+    </div>
+  </div>
+  <div class="proof-stats">
+    <div class="ps rv"><div class="ps-n">375+</div><div class="ps-l">Clients Served</div></div>
+    <div class="ps rv"><div class="ps-n">4x</div><div class="ps-l">Designer of the Year</div></div>
+    <div class="ps rv"><div class="ps-n">10+</div><div class="ps-l">Years in Creative Dev</div></div>
+    <div class="ps rv"><div class="ps-n">SE</div><div class="ps-l">Southeast Reach</div></div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem">
+  <div class="wrap">
+    <div class="ey rv">The Real Problem</div>
+    <h2 class="sh rv">Three Reasons You Are Still <span class="y">Being Overlooked.</span></h2>
+    <div class="prob-grid">
+      <div class="prob-card rv"><img class="prob-stick" src="stick.png" alt=""><div class="prob-h">Your Brand Is Not Speaking For You</div><p class="prob-body">When someone lands on your page, what do they feel? Your brand speaks before you ever open your mouth. If it is not saying the right thing, you are losing opportunities every single day.</p></div>
+      <div class="prob-card rv"><img class="prob-stick" src="stick.png" alt=""><div class="prob-h">Your Presentation Does Not Match Your Potential</div><p class="prob-body">You are talented enough for every room you want to enter. But your photos, your content, and your first impression are saying something different. Presentation is not vanity. It is strategy.</p></div>
+      <div class="prob-card rv"><img class="prob-stick" src="stick.png" alt=""><div class="prob-h">You Do Not Have a Visibility Plan</div><p class="prob-body">Hoping the right people find you is not a plan. A visibility strategy tells the right people you exist, why you matter, and exactly how to work with you. That is what PICTOPIA builds.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CHECKLIST -->
+<div class="checklist">
+  <div class="cl-left">
+    <h2 class="rv-l">Find Out Exactly Why People Are Not Noticing You.</h2>
+    <p class="rv-l">10 honest questions. Zero cost. Zero catch. Just absolute clarity about where your visibility gaps are and what to do next.</p>
+    <div class="cl-qr-row rv-l">
+      <a href="https://www.thepictopia.com/pictopia-visibility-checklist" class="btn btn-dark">Take the Free Checklist</a>
+      <div class="cl-qr"><img src="qr.jpg" alt="QR Code"></div>
+    </div>
+  </div>
+  <div class="cl-right rv-r"><img src="checklist.jpg" alt="PICTOPIA Visibility Checklist"></div>
+</div>
+
+<!-- PHILOSOPHY -->
+<section class="philosophy">
+  <div class="wrap phil-grid">
+    <div class="phil-photo rv-l"><img src="podcast.jpg" alt="Shaun P! The Visibility Mentor"></div>
+    <div>
+      <div class="ey rv">The Visibility Mentor Philosophy</div>
+      <h2 class="phil-h rv">Preparation Creates Confidence.<br>Confidence Creates <span class="y">Presentation.</span><br>Presentation Creates Opportunity.</h2>
+      <p class="phil-body rv">This is not motivational content. This is the operational framework behind every service PICTOPIA offers and every client transformation we have been part of.</p>
+      <div class="phil-scripture rv">"You only get one chance to make a first impression. Make it count."</div>
+      <ul class="phil-list rv">
+        <li>Visibility is not luck. It is strategy.</li>
+        <li>Your brand should work for you even when you are not in the room.</li>
+        <li>The right presentation opens doors talent alone never could.</li>
+        <li>God did not give you a gift to keep it hidden.</li>
+      </ul>
+      <a href="https://www.thepictopia.com/soundstage-apply" class="btn btn-primary rv" style="display:inline-block">Book a Strategy Session &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE AND AFTER -->
+<section class="ba">
+  <div class="wrap">
+    <div class="ey rv">See The Difference</div>
+    <h2 class="sh rv">Your Picture. Your Brand. <span class="y">The Difference Is Loud.</span></h2>
+    <div class="ba-grid">
+      <div class="ba-card rv"><img src="before-after.jpg" alt="Before and After"><div class="ba-label"><div class="ba-label-n">Before &amp; After</div><div class="ba-label-s">Seen Different. Presented Professionally.</div></div></div>
+      <div class="ba-card rv"><img src="keep-showing.jpg" alt="Keep Showing Up"><div class="ba-label"><div class="ba-label-n">Keep Showing Up</div><div class="ba-label-s">Consistency Today. Opportunities Tomorrow.</div></div></div>
+    </div>
+    <div class="ba-quote rv">
+      <img class="ba-stick" src="stick.png" alt="">
+      <div>
+        <div class="ba-qt">"The people winning right now are not always the most talented. They are the most presented."</div>
+        <span class="ba-attr">&mdash; Shaun P! | The Visibility Mentor</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="svc-header">
+    <div>
+      <div class="ey-dk rv">What We Do</div>
+      <h2 class="sh-dk rv">Creative Development &amp; <span class="y">Media Production</span></h2>
+    </div>
+    <a href="https://www.thepictopia.com/our-services" class="btn btn-outline-dark rv">View All Services</a>
+  </div>
+  <div class="svc-grid">
+    <a href="https://www.thepictopia.com/soundstage-apply" class="svc-card rv">
+      <img src="svc1.avif" alt="Branding and Content Creation">
+      <div class="svc-overlay"><div class="svc-overlay-btn">Book Branding Session</div></div>
+    </a>
+    <a href="https://www.thepictopia.com/our-services" class="svc-card rv">
+      <img src="svc2.avif" alt="Creative Media Production">
+      <div class="svc-overlay"><div class="svc-overlay-btn">Create My Vision</div></div>
+    </a>
+    <a href="https://www.thepictopia.com/our-services" class="svc-card rv">
+      <img src="svc3.avif" alt="Event Experiences and Activations">
+      <div class="svc-overlay"><div class="svc-overlay-btn">Plan My Experience</div></div>
+    </a>
+    <a href="https://www.thepictopia.com/our-services" class="svc-card rv">
+      <img src="svc4.avif" alt="360 Booth and Interactive Experiences">
+      <div class="svc-overlay"><div class="svc-overlay-btn">Book The 360</div></div>
+    </a>
+  </div>
+  <div class="svc-cta rv">
+    <a href="https://www.thepictopia.com/soundstage-apply" class="btn btn-dark">Book a Visibility Session</a>
+    <a href="https://www.thepictopia.com/our-services" class="btn btn-primary">See All Services</a>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section class="blog">
+  <div class="blog-header">
+    <div>
+      <div class="ey rv">Fresh From The Mentor</div>
+      <h2 class="sh rv">Visibility Tips &amp; <span style="color:var(--red)">Insights</span></h2>
+    </div>
+    <a href="https://www.thepictopia.com/blog" class="btn btn-primary rv">Read All Posts</a>
+  </div>
+  <div class="blog-grid">
+    <a href="https://www.thepictopia.com/blog/bet-on-yourself" class="blog-card rv">
+      <div class="bc-top"><div class="bc-icon">🎯</div><div class="bc-tag">The Visibility Mentor</div></div>
+      <div class="bc-body"><div class="bc-title">Bet on Yourself</div><div class="bc-excerpt">Stop waiting for someone to discover you. The first move toward real visibility starts with betting on yourself first.</div><div class="bc-link">Read More &rarr;</div></div>
+    </a>
+    <a href="https://www.thepictopia.com/blog/unposed-the-real-reel-the-risk-of-staying-the-same" class="blog-card rv">
+      <div class="bc-top"><div class="bc-icon">🔥</div><div class="bc-tag">Visibility Strategy</div></div>
+      <div class="bc-body"><div class="bc-title">The Risk of Staying the Same</div><div class="bc-excerpt">Most people think the biggest risk is trying something new. But what if the real risk is staying exactly where you are?</div><div class="bc-link">Read More &rarr;</div></div>
+    </a>
+    <a href="https://www.thepictopia.com/blog/do-season-vs-due-season" class="blog-card rv">
+      <div class="bc-top"><div class="bc-icon">✝️</div><div class="bc-tag">Faith &amp; Business</div></div>
+      <div class="bc-body"><div class="bc-title">Do Season vs. Due Season</div><div class="bc-excerpt">Faith-rooted wisdom for entrepreneurs and creators who are grinding and trusting God with the timeline.</div><div class="bc-link">Read More &rarr;</div></div>
+    </a>
+  </div>
+  <div class="snn-blog rv">
+    <div class="snn-blog-icon">🤌</div>
+    <div class="snn-blog-text">
+      <div class="label">The Feeling You Cannot Ignore</div>
+      <div class="title">&#8220;I Felt That In My <span class="y">ShaunNaNa!</span>&#8221;</div>
+      <div class="sub">That moment when something just hits and you feel it all the way through. That is what PICTOPIA creates every single day.</div>
+      <a href="https://www.thepictopia.com/blog" class="btn btn-primary">Explore The Blog</a>
+    </div>
+  </div>
+</section>
+
+<!-- SHEEN FULL -->
+<section class="sheen-full" id="sheen">
+  <div class="wrap sheen-full-grid">
+    <div>
+      <div class="sb-badge rv"><div class="sb-badge-dot"></div><span class="sb-badge-text">Official Partner</span></div>
+      <h2 class="sh rv" style="margin-bottom:20px">Your Vision Deserves A <span class="y">Bigger Stage.</span> We Know How to Get You There.</h2>
+      <p class="rv" style="font-size:16px;line-height:1.85;color:rgba(255,255,255,.62);margin-bottom:12px">PICTOPIA is the Creative Development and Media Partner for Sheen Media Group. We do not just create content. We prepare people for real media opportunities that most creators never reach on their own.</p>
+      <p class="rv" style="font-size:16px;line-height:1.85;color:rgba(255,255,255,.62);margin-bottom:28px">When you work with PICTOPIA, you are getting access to a development and visibility pathway connected to one of the most respected media brands in the industry.</p>
+      <div class="sheen-stick-row rv">
+        <img class="sheen-stick-img" src="stick.png" alt="">
+        <div class="sheen-stick-q">"Preparation creates confidence. Confidence creates presentation. Presentation creates opportunity. That is the PICTOPIA and Sheen pathway."</div>
+      </div>
+    </div>
+    <div class="sheen-card rv-r">
+      <div class="sc-title">The Sheen Media Ecosystem</div>
+      <p class="sc-body">Through our official partnership, PICTOPIA clients gain access to media opportunities most creators never reach independently.</p>
+      <ul class="sc-list">
+        <li>Sheen Magazine</li><li>Sheen Soundstage</li><li>Brainstorm Studios</li>
+        <li>Professional media production</li><li>Potential magazine placement</li>
+        <li>Visibility on a larger platform</li><li>Artist development pathway</li><li>Industry connections</li>
+      </ul>
+      <a href="https://www.thepictopia.com/soundstage-apply" class="btn btn-primary" style="width:100%;text-align:center;display:block">Ask How We Can Help &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testi">
+  <div class="testi-inner">
+    <div class="testi-ey rv">What People Say</div>
+    <h2 class="testi-h rv">Here Is What Happens When You Stop Being Invisible.</h2>
+    <div class="testi-card rv">
+      <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="testi-q">"PICTOPIA did not just help me look professional. They helped me believe my vision was worth presenting. Every time I work with PICTOPIA, I leave with more than content. I leave with confidence. Shaun P! has a gift for seeing potential before everyone else does. PICTOPIA helped me show up like the brand I knew I could become."</p>
+      <div class="testi-author"><div class="testi-av">MJ</div><div><div class="testi-name">Mazi J.</div><div class="testi-role">PICTOPIA Client &nbsp;|&nbsp; Google Review</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING / COACHING -->
+<section class="booking" id="booking">
+  <div class="wrap booking-grid">
+    <div>
+      <div class="ey rv">Work With The Visibility Mentor</div>
+      <h2 class="booking-h rv">Your <span class="y">Visibility Era</span> Starts Here.</h2>
+      <p class="booking-body rv">The Visibility Mentor is taking clients now. Whether you need a single strategy session or a full coaching partnership, every package is designed to get you booked, seen, and remembered.</p>
+      <a href="https://www.thepictopia.com/soundstage-apply" class="btn btn-primary rv" style="display:inline-block;margin-bottom:28px">Book Your Session Now &rarr;</a>
+      <div class="offers rv">
+        <div class="offer"><div class="offer-name">Strategy Session</div><div class="offer-desc">45 min. Brand audit. Action plan. Clarity.</div><div class="offer-price">$147</div></div>
+        <div class="offer"><div class="offer-name">Visibility Audit</div><div class="offer-desc">Written brand assessment with recommendations.</div><div class="offer-price">$297</div></div>
+        <div class="offer"><div class="offer-name">Accelerator</div><div class="offer-desc">30 days of coaching and implementation.</div><div class="offer-price">$750</div></div>
+        <div class="offer"><div class="offer-name">Monthly Retainer</div><div class="offer-desc">Ongoing strategy and accountability.</div><div class="offer-price">$500<span style="font-size:13px;color:rgba(255,214,0,.4)">/mo</span></div></div>
+      </div>
+    </div>
+    <div class="booking-right rv-r">
+      <img class="booking-stick" src="stick.png" alt="PICTOPIA Stick Figure">
+      <div class="booking-q">"I help people become Seen Different. Presented Professionally. That is not a service. That is a transformation."</div>
+      <div class="booking-attr">Shaun P! &mdash; The Visibility Mentor</div>
+      <div class="booking-cta-stack">
+        <a href="https://www.thepictopia.com/soundstage-apply" class="btn btn-primary">Book Your Session Now</a>
+        <a href="https://www.thepictopia.com/pictopia-visibility-checklist" class="btn btn-secondary">Start With the Free Checklist</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY BAR -->
+<div class="phil-bar">
+  <div class="phil-words">
+    <span class="pw">Help</span><div class="pdot"></div>
+    <span class="pw">Inspire</span><div class="pdot"></div>
+    <span class="pw">Impact</span>
+  </div>
+  <p class="phil-tag">Seen Different. Presented Professionally. This is not a tagline. It is a promise.</p>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">PICTOPIA</div>
+      <p class="footer-tag">Creative Development &amp; Media Partner<br>Seen Different. Presented Professionally.</p>
+      <div class="footer-ids">The Visibility Mentor &nbsp;&bull;&nbsp; Shaun P! &nbsp;&bull;&nbsp; DJ Handz On<br><span style="color:rgba(255,214,0,.3)">Official Partner &mdash; Sheen Media Group</span></div>
+    </div>
+    <div>
+      <div class="fc-title">Navigate</div>
+      <ul class="footer-links">
+        <li><a href="https://www.thepictopia.com">Home</a></li>
+        <li><a href="https://www.thepictopia.com/about-1">About Shaun P!</a></li>
+        <li><a href="https://www.thepictopia.com/our-services">Services</a></li>
+        <li><a href="https://www.thepictopia.com/blog">Blog</a></li>
+        <li><a href="https://www.thepictopia.com/contact-2">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="fc-title">Contact</div>
+      <div class="fcon"><em>📞</em>864-404-8371</div>
+      <div class="fcon"><em>📍</em>Upstate, South Carolina</div>
+      <div class="fcon"><em>🕐</em>Mon-Sat: 11am to 6pm</div>
+      <div style="margin-top:22px">
+        <div class="fc-title">Sheen Partnership</div>
+        <div class="fcon" style="color:rgba(255,214,0,.55);font-size:12px">Official Creative Development<br>&amp; Media Partner</div>
+        <a href="https://www.thepictopia.com/soundstage-apply" class="btn btn-primary" style="margin-top:12px;display:inline-block;font-size:10px;padding:10px 18px">Apply for Soundstage</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="fcopy">&copy; 2025 PICTOPIA. All rights reserved. &nbsp;|&nbsp; <strong>The Visibility Mentor is Shaun P!</strong></div>
+    <div class="fsocial">
+      <a href="https://www.instagram.com/thepictopia">Instagram</a>
+      <a href="https://www.facebook.com/thepictopia">Facebook</a>
+      <a href="https://www.tiktok.com/@thepictopia">TikTok</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');obs.unobserve(x.target);}});},{threshold:0.08,rootMargin:'0px 0px -24px 0px'});
+document.querySelectorAll('.rv,.rv-l,.rv-r').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
